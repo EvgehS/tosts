@@ -1,35 +1,41 @@
 import requests
 from random import randrange
-from lxml import html
+from bs4 import BeautifulSoup
 tosts = []
+
+
+def parsing(gt: str):
+    soup = BeautifulSoup(gt.text, 'html.parser')
+    links = soup.find_all('p')
+    for link in links:
+        link = str(link)
+        link = BeautifulSoup(link.replace('<br/>', '\n'), 'html.parser')
+        tosts.append(link.get_text())
+
+
 page = requests.get('https://pozdravok.com/toast/korotkie/')
-tree = html.fromstring(page.content)
-a = list(tree.xpath('//p/text()'))
-for z in a:
-    tosts.append(z.replace('\xa0', ' '))
-i = 2
+parsing(page)
+i = 1
 while True:
-    url = f'https://pozdravok.com/toast/korotkie/{i}.htm'
-    page = requests.get(url)
+    i += 1
+    page = requests.get(f'https://pozdravok.com/toast/korotkie/{i}.htm')
     if page.status_code == 404:
         break
-    tree = html.fromstring(page.content)
-    a = list(tree.xpath('//p/text()'))
-    for z in a:
-        tosts.append(z.replace('\xa0', ' '))
-    i += 1
+    parsing(page)
+
 offset = -2
 timeout = 60
 token = '6967340345:AAGtGFDksfmPKoDng7SOsU9FZC-F517Tlxs'
 api_url = 'https://api.telegram.org/bot'
 ln = len(tosts)
-print('work')
+print('bot is working')
 while True:
-    update = requests.get(f'{api_url}{token}/getUpdates?offset={offset+1}&timeout={timeout}').json()
+    update = requests.get(
+        f'{api_url}{token}/getUpdates?offset={offset+1}&timeout={timeout}').json()
     if update['result']:
         chat_id = update['result'][0]['message']['from']['id']
         offset = update['result'][0]['update_id']
         tost_num = randrange(ln)
         text = tosts[tost_num]
-        print(text)
-        requests.get(f'{api_url}{token}/sendMessage?chat_id={chat_id}&text={text}')
+        requests.get(
+            f'{api_url}{token}/sendMessage?chat_id={chat_id}&text={text}')
