@@ -1,10 +1,10 @@
 import requests
 from random import randrange
 from bs4 import BeautifulSoup
-tosts = []
+tosts: list = []
 
 
-def parsing(gt: str):
+def parsing(gt):
     soup = BeautifulSoup(gt.text, 'html.parser')
     links = soup.find_all('p')
     for link in links:
