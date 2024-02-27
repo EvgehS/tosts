@@ -31,7 +31,8 @@ ln = len(tosts)
 print('bot is working')
 while True:
     update = requests.get(
-        f'{api_url}{token}/getUpdates?offset={offset+1}&timeout={timeout}').json()
+        f'{api_url}{token}/getUpdates?offset={offset+1}&\
+            timeout={timeout}').json()
     if update['result']:
         chat_id = update['result'][0]['message']['from']['id']
         offset = update['result'][0]['update_id']
