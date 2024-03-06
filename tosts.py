@@ -5,11 +5,9 @@ tosts: list = []
 
 
 def parsing(gt):
-    soup = BeautifulSoup(gt.text, 'html.parser')
+    soup = BeautifulSoup(gt.text.replace('<br />', '\n'), 'html.parser')
     links = soup.find_all('p')
     for link in links:
-        link = str(link)
-        link = BeautifulSoup(link.replace('<br/>', '\n'), 'html.parser')
         tosts.append(link.get_text())
 
 
