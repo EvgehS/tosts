@@ -43,7 +43,7 @@ async def help_command(message: Message):
 
 @dp.message()
 async def send_randomtost(message: Message):
-    if message.text.lower() == 'тост':
+    if str(message.text).lower() == 'тост':
         await message.answer(tosts[randrange(ln)])
     else:
         await message.answer('Неизвестная команда')
