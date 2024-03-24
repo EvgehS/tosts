@@ -59,11 +59,13 @@ print('bot is working')
 
 
 @dp.message(Command(commands=['start']))
+@dp.edited_message(Command(commands=['start']))
 async def process_start_command(message: Message):
     await message.answer('Привет! \n Я бот, который выдаёт случайные тосты')
 
 
 @dp.message(Command(commands=['help']))
+@dp.edited_message(Command(commands=['help']))
 async def help_command(message: Message):
     await message.answer('Напишите слово и я пришлю: \n'
                          '"весёлые" - весёлый тост \n'
@@ -74,6 +76,7 @@ async def help_command(message: Message):
 
 
 @dp.message()
+@dp.edited_message()
 async def send_randomtost(message: Message):
     s = str(message.text).lower()
     if s == 'весёлые':
