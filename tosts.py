@@ -38,11 +38,12 @@ urls = [['https://alcofan.com/sbornik-smeshnyx-i-veselyx-tostov.html',
         ['https://alcofan.com/tosty-vypit-za-zhenshhin.html',
          for_womens_tosts],
         ['https://alcofan.com/sbornik-tostov-za-lyubov.html',
-         loving_tosts],
-        ['https://tosty.ru/mudrye/', mydrye],
-        ['https://tosty.ru/za-roditelej/', parents_tosts]]
+         loving_tosts]]
+urls += [[f'https://tosty.ru/mudrye/page/{i}', mydrye] for i in range(1, 8)]
+urls += [[f'https://tosty.ru/za-roditelej/page/{i}', parents_tosts]
+         for i in range(1, 8)]
 urls += [[f'https://tosty.ru/c/na-den-rozhdeniya/korotkie/page/{i}',
-          birthday_tosts] for i in range(1, 10)]
+          birthday_tosts] for i in range(1, 8)]
 for ur, arr in urls:
     process = Thread(target=parsing, args=(ur, arr))
     jobs.append(process)
@@ -61,25 +62,27 @@ print('Бот работает')
 @dp.edited_message(Command(commands=['start']))
 async def process_start_command(message: Message):
     await message.answer('Привет! \n Я бот, который выдаёт случайные тосты')
+    await message.answer('Не забудьте убедиться, что выданный Вам тост '
+                         'уместен в Вашей конкретной ситуации')
 
 
 @dp.message(Command(commands=['help']))
 @dp.edited_message(Command(commands=['help']))
 async def help_command(message: Message):
     await message.answer('Напишите слово и я пришлю: \n'
-                         '"весёлые" - весёлый тост \n'
+                         '"весёлый" - весёлый тост \n'
                          '"др" - тост для дня рождения \n'
                          '"родителям" - тост для родителей \n'
                          '"дамам" - тост для женщин/девушек \n'
                          '"любовь" - тост за любовь \n'
-                         '"мудрый" - мудрый тост')
+                         '"мудрый" - мудрый тост \n')
 
 
 @dp.message()
 @dp.edited_message()
 async def send_randomtost(message: Message):
     s = str(message.text).lower()
-    if s == 'весёлые' or s == 'веселые':
+    if s == 'весёлый' or s == 'веселый':
         await message.answer(choice(funny_tosts))
     elif s == 'др':
         await message.answer(choice(birthday_tosts))
