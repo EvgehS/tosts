@@ -3,10 +3,13 @@ import random
 from aiogram import Bot, Dispatcher
 from aiogram.filters import Command
 from aiogram.types import Message
+import os
+import dotenv
 
 
+dotenv.load_dotenv()
 tosts = json.load(open('tosts.json'))
-bot_token = '6967340345:AAGtGFDksfmPKoDng7SOsU9FZC-F517Tlxs'
+bot_token = os.getenv('BOT_TOKEN')
 bot = Bot(token=bot_token)
 dp = Dispatcher()
 print('Бот работает')
