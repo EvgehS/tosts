@@ -4,8 +4,10 @@ from Config.config import config
 import logging
 from handlers import default_command_handlers
 
-
+# инициализируем логгер
 logger = logging.getLogger(__name__)
+
+# Функция запуска бота
 
 
 async def main():
@@ -17,6 +19,6 @@ async def main():
 
     await dp.start_polling(bot)
 
-
+# Запускаем функцию main
 if __name__ == '__main__':
     asyncio.run(main())
