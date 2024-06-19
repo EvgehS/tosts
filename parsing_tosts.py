@@ -48,5 +48,5 @@ for ur, arr in urls:
     process.start()
 for proc in jobs:
     proc.join()
-with open('tosts.json', 'w') as file:
+with open('data/tosts.json', 'w') as file:
     json.dump(tosts, file)

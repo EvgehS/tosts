@@ -4,8 +4,9 @@ import random
 from aiogram import Bot, Dispatcher
 from aiogram.filters import Command
 from aiogram.types import Message
-from config import config
+from Config.config import config
 import logging
+from Lexicon.lexicon import Lexicon
 
 
 logger = logging.getLogger(__name__)
@@ -18,7 +19,7 @@ async def main():
                         style='{')
 
     logger.info('Загружаем тосты')
-    tosts = json.load(open('tosts.json'))
+    tosts = json.load(open('data/tosts.json'))
     logger.info('Запускаем бота')
     bot = Bot(token=config.tg_bot.token)
     dp = Dispatcher()
@@ -27,25 +28,12 @@ async def main():
     @dp.message(Command(commands=['start']))
     @dp.edited_message(Command(commands=['start']))
     async def process_start_command(message: Message):
-        await message.answer('Привет! \n Я бот, который '
-                             'выдаёт случайные тосты. \n'
-                             'Используйте команду /help, чтобы увидеть '
-                             'доступные команды')
-        await message.answer('Не забудьте убедиться, что выданный Вам тост '
-                             'уместен в Вашей конкретной ситуации')
+        await message.answer(Lexicon['/start'])
 
     @dp.message(Command(commands=['help']))
     @dp.edited_message(Command(commands=['help']))
     async def help_command(message: Message):
-        await message.answer('Напишите команду и я пришлю: \n'
-                             '/funny - весёлый тост \n'
-                             '/birthday - тост для дня рождения \n'
-                             '/parents - тост для родителей \n'
-                             '/lady - тост для женщин/девушек \n'
-                             '/love - тост за любовь \n'
-                             '/wisdom - мудрый тост \n'
-                             '/friends - тосты для друзей \n'
-                             '/marriage - свадебный тост')
+        await message.answer(Lexicon['/help'])
 
     @dp.message(Command(commands='funny'))
     @dp.edited_message(Command(commands='funny'))
