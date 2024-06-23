@@ -23,7 +23,6 @@ def change_last_tost(type: str | None, index: int | None, user_id: str):
 def save_users():
     with open(users_json_file_path, 'w') as file:
         json.dump(users, file)
-    logger.info(users)
 
 
 def delete_last_tost(user_id: str):

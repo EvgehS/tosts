@@ -1,12 +1,13 @@
 from aiogram.filters import Command
 from aiogram.types import Message
-from aiogram import Router
+from aiogram import Router, F
 from Lexicon.lexicon import Lexicon
 from Config.config import tosts, User, users
 from handlers.delete_functions import change_last_tost, delete_last_tost
 from handlers.delete_functions import save_users, select_default_settings
 import random
 import logging
+from keyboards.keyboards import tost_kb
 # Инициализируем логгер
 logger = logging.getLogger(__name__)
 logger.info('Загружаем тосты')
@@ -20,7 +21,7 @@ router = Router()
 @router.message(Command(commands='start'))
 @router.edited_message(Command(commands=['start']))
 async def process_start_command(message: Message):
-    await message.answer(Lexicon['/start'])
+    await message.answer(text=Lexicon['/start'], reply_markup=tost_kb)
     user_id = str(message.from_user.id)
     if user_id not in users:
         users[user_id] = User.default_values
@@ -33,8 +34,8 @@ async def help_command(message: Message):
     await message.answer(Lexicon['/help'])
 
 
-@router.message(Command(commands='funny'))
-@router.edited_message(Command(commands='funny'))
+@router.message(F.text == Lexicon['funny_tost'])
+@router.edited_message(F.text == Lexicon['funny_tost'])
 async def process_funny_command(message: Message):
     user_id = str(message.from_user.id)
     try:
@@ -46,8 +47,8 @@ async def process_funny_command(message: Message):
         await message.answer(Lexicon['impossible to choose'])
 
 
-@router.message(Command(commands='birthday'))
-@router.edited_message(Command(commands='birthday'))
+@router.message(F.text == Lexicon['birthday_tost'])
+@router.edited_message(F.text == Lexicon['birthday_tost'])
 async def process_birthday_command(message: Message):
     user_id = str(message.from_user.id)
     try:
@@ -59,8 +60,8 @@ async def process_birthday_command(message: Message):
         await message.answer(Lexicon['impossible to choose'])
 
 
-@router.message(Command(commands='parents'))
-@router.edited_message(Command(commands='parents'))
+@router.message(F.text == Lexicon['parents_tost'])
+@router.edited_message(F.text == Lexicon['parents_tost'])
 async def process_parents_command(message: Message):
     user_id = str(message.from_user.id)
     try:
@@ -72,8 +73,8 @@ async def process_parents_command(message: Message):
         await message.answer(Lexicon['impossible to choose'])
 
 
-@router.message(Command(commands='lady'))
-@router.edited_message(Command(commands='lady'))
+@router.message(F.text == Lexicon['lady_tost'])
+@router.edited_message(F.text == Lexicon['lady_tost'])
 async def process_lady_command(message: Message):
     user_id = str(message.from_user.id)
     try:
@@ -85,8 +86,8 @@ async def process_lady_command(message: Message):
         await message.answer(Lexicon['impossible to choose'])
 
 
-@router.message(Command(commands='love'))
-@router.edited_message(Command(commands='love'))
+@router.message(F.text == Lexicon['love_tost'])
+@router.edited_message(F.text == Lexicon['love_tost'])
 async def process_love_command(message: Message):
     user_id = str(message.from_user.id)
     try:
@@ -98,8 +99,8 @@ async def process_love_command(message: Message):
         await message.answer(Lexicon['impossible to choose'])
 
 
-@router.message(Command(commands='wisdom'))
-@router.edited_message(Command(commands='wisdom'))
+@router.message(F.text == Lexicon['wisdom_tost'])
+@router.edited_message(F.text == Lexicon['wisdom_tost'])
 async def process_wisdom_command(message: Message):
     user_id = str(message.from_user.id)
     try:
@@ -111,8 +112,8 @@ async def process_wisdom_command(message: Message):
         await message.answer(Lexicon['impossible to choose'])
 
 
-@router.message(Command(commands='friends'))
-@router.edited_message(Command(commands='friends'))
+@router.message(F.text == Lexicon['friends_tost'])
+@router.edited_message(F.text == Lexicon['friends_tost'])
 async def process_friends_command(message: Message):
     user_id = str(message.from_user.id)
     try:
@@ -124,12 +125,12 @@ async def process_friends_command(message: Message):
         await message.answer(Lexicon['impossible to choose'])
 
 
-@router.message(Command(commands='marriage'))
-@router.edited_message(Command(commands='marriage'))
+@router.message(F.text == Lexicon['marriage_tost'])
+@router.edited_message(F.text == Lexicon['marriage_tost'])
 async def process_marriage_command(message: Message):
     user_id = str(message.from_user.id)
     try:
-        tost_id = random.choice(users[user_id]['friends_tosts'])
+        tost_id = random.choice(users[user_id]['marriage_tosts'])
         await message.answer(tosts['marriage_tosts'][tost_id])
         change_last_tost('marriage_tosts', tost_id, user_id)
         save_users()
@@ -162,4 +163,5 @@ async def process_default_command(message: Message):
 @router.message()
 @router.edited_message()
 async def unknown_command(message: Message):
+    logger.debug(f'Было отправлено сообщение {message.text}')
     await message.answer('Неизвестная команда')
