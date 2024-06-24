@@ -1,5 +1,5 @@
 import json
-from Config.config import users, User
+from Config.config import users, User, tosts
 import logging
 import os
 
@@ -16,20 +16,24 @@ users_json_file_path = os.path.join(current_dir, '../data/users.json')
 # Функция сохранения последнего отправленного пользователю тоста
 
 
-def change_last_tost(type: str | None, index: int | None, user_id: str):
-    users[user_id]['last_tost'] = [type, index]
-
-
-def save_users():
+def save_users() -> None:
     with open(users_json_file_path, 'w') as file:
         json.dump(users, file)
 
 
-def delete_last_tost(user_id: str):
-    type = users[user_id]['last_tost'][0]
-    ind = users[user_id]['last_tost'][1]
+def delete_tost(user_id: str, tost: str) -> None:
+    type, ind = _get_tost_ind(tost)
     users[user_id][type].remove(ind)
+    save_users()
 
 
 def select_default_settings(user_id: str):
     users[user_id] = User.default_values
+
+
+def _get_tost_ind(tost: str) -> tuple[str, int]:
+    for type in tosts:
+        try:
+            return [type, tosts[type].index(tost)]
+        except Exception:
+            continue

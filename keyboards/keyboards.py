@@ -1,5 +1,6 @@
-from aiogram.types import KeyboardButton
-from aiogram.utils.keyboard import ReplyKeyboardBuilder
+from aiogram.types import KeyboardButton, ReplyKeyboardMarkup, \
+    InlineKeyboardButton, InlineKeyboardMarkup
+from aiogram.utils.keyboard import ReplyKeyboardBuilder, InlineKeyboardBuilder
 from Lexicon.lexicon import Lexicon
 
 
@@ -14,4 +15,13 @@ buttons: list[KeyboardButton] = [KeyboardButton(text=Lexicon[tost])
                                               'friends_tost',
                                               'marriage_tost']]
 tost_kb_builder.row(*buttons, width=2)
-tost_kb: ReplyKeyboardBuilder = tost_kb_builder.as_markup(resize_keyboard=True)
+tost_kb: ReplyKeyboardMarkup = tost_kb_builder.as_markup(resize_keyboard=True)
+
+
+def create_inline_kb(*buttons: str) -> InlineKeyboardMarkup:
+    kb_builder = InlineKeyboardBuilder()
+    kb_builder.row(*[InlineKeyboardButton(
+        text=Lexicon[button]
+        if button in Lexicon else button,
+        callback_data=button) for button in buttons])
+    return kb_builder.as_markup()

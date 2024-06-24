@@ -16,17 +16,17 @@ def parsing(url: str, type: str):
             for s in link.find_all('p'):
                 s = s.text
                 if s != '*****':
-                    arr.append(s)
+                    arr.append(s.lstrip().rstrip())
         tosts[type] = arr[4: -2]
     else:
         links = soup.find_all(class_='text-holder')
         for link in links:
             for s in link.find_all('p'):
-                tosts[type].append(s.text)
+                tosts[type].append(s.text.lstrip().rstrip())
 
 
 jobs = []
-urls = [['https://tosty.ru/veselye/page/{i}',
+urls = [[f'https://tosty.ru/veselye/page/{i}',
          'funny_tosts'] for i in range(1, 10)]
 urls += ['https://alcofan.com/tosty-vypit-za-zhenshhin.html',
          'lady_tosts'],
