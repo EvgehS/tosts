@@ -2,6 +2,7 @@ import json
 from Config.config import users, User, tosts
 import logging
 import os
+from Lexicon.lexicon import Lexicon
 
 
 # Инициализируем логгер
@@ -37,3 +38,9 @@ def _get_tost_ind(tost: str) -> tuple[str, int]:
             return [type, tosts[type].index(tost)]
         except Exception:
             continue
+
+
+def get_tost_type(type_text):
+    for type in tosts:
+        if Lexicon[type] == type_text:
+            return type

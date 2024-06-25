@@ -20,13 +20,14 @@ Lexicon = {
         'Нечего исключать',
     'impossible to choose':
         'Вы исключили все тосты данного типа',
-    'funny_tost': 'Весёлый😂',
-    'birthday_tost': 'ДР🥳',
-    'parents_tost': 'Для родителей👨‍👩‍👧',
-    'lady_tost': 'Для дам👩',
-    'love_tost': 'За любовь❤️',
-    'wisdom_tost': 'Мудрый🧐',
-    'friends_tost': 'Для друзей🤝',
-    'marriage_tost': 'На свадьбу🤵👰'
+    'funny_tosts': 'Весёлый😂',
+    'birthday_tosts': 'ДР🥳',
+    'parents_tosts': 'Для родителей👨‍👩‍👧',
+    'lady_tosts': 'Для дам👩',
+    'love_tosts': 'За любовь❤️',
+    'wisdom_tosts': 'Мудрый🧐',
+    'friends_tosts': 'Для друзей🤝',
+    'marriage_tosts': 'На свадьбу🤵👰',
+    'tost_inline': 'Больше не показывать ❌'
 
 }

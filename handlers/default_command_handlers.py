@@ -3,8 +3,10 @@ from aiogram.types import Message, CallbackQuery
 from aiogram import Router, F
 from Lexicon.lexicon import Lexicon
 from Config.config import tosts, User, users
-from handlers.delete_functions import delete_tost, \
-    save_users, select_default_settings
+from functions.functions import (get_tost_type,
+                                 save_users,
+                                 select_default_settings,
+                                 delete_tost)
 import random
 import logging
 from keyboards.keyboards import tost_kb, create_inline_kb
@@ -32,87 +34,98 @@ async def help_command(message: Message):
     await message.answer(Lexicon['/help'])
 
 
-@router.message(F.text == Lexicon['funny_tost'])
-async def process_funny_command(message: Message):
+@router.message(F.text.in_([Lexicon[type] for type in tosts]))
+async def send_tost(message: Message):
     user_id = str(message.from_user.id)
+    type = get_tost_type(message.text)
     try:
-        tost_id = random.choice(users[user_id]['funny_tosts'])
-        logger.info(tost_id)
+        tost_id = random.choice(users[user_id][type])
         await message.answer(
-            tosts['funny_tosts'][tost_id],
-            reply_markup=create_inline_kb('Больше не показывать'))
+            tosts[type][tost_id],
+            reply_markup=create_inline_kb(Lexicon['tost_inline']))
     except IndexError:
         await message.answer(Lexicon['impossible to choose'])
 
 
-@router.message(F.text == Lexicon['birthday_tost'])
-async def process_birthday_command(message: Message):
-    user_id = str(message.from_user.id)
-    try:
-        tost_id = random.choice(users[user_id]['birthday_tosts'])
-        await message.answer(tosts['birthday_tosts'][tost_id])
-    except IndexError:
-        await message.answer(Lexicon['impossible to choose'])
+# @router.message(F.text == Lexicon['birthday_tost'])
+# async def process_birthday_command(message: Message):
+#     user_id = str(message.from_user.id)
+#     try:
+#         tost_id = random.choice(users[user_id]['birthday_tosts'])
+#         await message.answer(
+#             tosts['birthday_tosts'][tost_id],
+#             reply_markup=create_inline_kb(Lexicon['tost_inline']))
+#     except IndexError:
+#         await message.answer(Lexicon['impossible to choose'])
 
 
-@router.message(F.text == Lexicon['parents_tost'])
-async def process_parents_command(message: Message):
-    user_id = str(message.from_user.id)
-    try:
-        tost_id = random.choice(users[user_id]['parents_tosts'])
-        await message.answer(tosts['parents_tosts'][tost_id])
-    except IndexError:
-        await message.answer(Lexicon['impossible to choose'])
+# @router.message(F.text == Lexicon['parents_tost'])
+# async def process_parents_command(message: Message):
+#     user_id = str(message.from_user.id)
+#     try:
+#         tost_id = random.choice(users[user_id]['parents_tosts'])
+#         await message.answer(
+#             tosts['parents_tosts'][tost_id],
+#             reply_markup=create_inline_kb(Lexicon['tost_inline']))
+#     except IndexError:
+#         await message.answer(Lexicon['impossible to choose'])
 
 
-@router.message(F.text == Lexicon['lady_tost'])
-async def process_lady_command(message: Message):
-    user_id = str(message.from_user.id)
-    try:
-        tost_id = random.choice(users[user_id]['lady_tosts'])
-        await message.answer(tosts['lady_tosts'][tost_id])
-    except IndexError:
-        await message.answer(Lexicon['impossible to choose'])
+# @router.message(F.text == Lexicon['lady_tost'])
+# async def process_lady_command(message: Message):
+#     user_id = str(message.from_user.id)
+#     try:
+#         tost_id = random.choice(users[user_id]['lady_tosts'])
+#         await message.answer(
+#             tosts['lady_tosts'][tost_id],
+#             reply_markup=create_inline_kb(Lexicon['tost_inline']))
+#     except IndexError:
+#         await message.answer(Lexicon['impossible to choose'])
 
 
-@router.message(F.text == Lexicon['love_tost'])
-async def process_love_command(message: Message):
-    user_id = str(message.from_user.id)
-    try:
-        tost_id = random.choice(users[user_id]['love_tosts'])
-        await message.answer(tosts['love_tosts'][tost_id])
-    except IndexError:
-        await message.answer(Lexicon['impossible to choose'])
+# @router.message(F.text == Lexicon['love_tost'])
+# async def process_love_command(message: Message):
+#     user_id = str(message.from_user.id)
+#     try:
+#         tost_id = random.choice(users[user_id]['love_tosts'])
+#         await message.answer(
+#             tosts['love_tosts'][tost_id],
+#             reply_markup=create_inline_kb(Lexicon['tost_inline']))
+#     except IndexError:
+#         await message.answer(Lexicon['impossible to choose'])
 
 
-@router.message(F.text == Lexicon['wisdom_tost'])
-async def process_wisdom_command(message: Message):
-    user_id = str(message.from_user.id)
-    try:
-        tost_id = random.choice(users[user_id]['wisdom_tosts'])
-        await message.answer(tosts['wisdom_tosts'][tost_id])
-    except IndexError:
-        await message.answer(Lexicon['impossible to choose'])
+# @router.message(F.text == Lexicon['wisdom_tost'])
+# async def process_wisdom_command(message: Message):
+#     user_id = str(message.from_user.id)
+#     try:
+#         tost_id = random.choice(users[user_id]['wisdom_tosts'])
+#         await message.answer(
+#             tosts['wisdom_tosts'][tost_id],
+#             reply_markup=create_inline_kb(Lexicon['tost_inline']))
+#     except IndexError:
+#         await message.answer(Lexicon['impossible to choose'])
 
 
-@router.message(F.text == Lexicon['friends_tost'])
-async def process_friends_command(message: Message):
-    user_id = str(message.from_user.id)
-    try:
-        tost_id = random.choice(users[user_id]['friends_tosts'])
-        await message.answer(tosts['friends_tosts'][tost_id])
-    except IndexError:
-        await message.answer(Lexicon['impossible to choose'])
+# @router.message(F.text == Lexicon['friends_tost'])
+# async def process_friends_command(message: Message):
+#     user_id = str(message.from_user.id)
+#     try:
+#         tost_id = random.choice(users[user_id]['friends_tosts'])
+#         await message.answer(
+#             tosts['friends_tosts'][tost_id])
+#     except IndexError:
+#         await message.answer(Lexicon['impossible to choose'])
 
 
-@router.message(F.text == Lexicon['marriage_tost'])
-async def process_marriage_command(message: Message):
-    user_id = str(message.from_user.id)
-    try:
-        tost_id = random.choice(users[user_id]['marriage_tosts'])
-        await message.answer(tosts['marriage_tosts'][tost_id])
-    except IndexError:
-        await message.answer(Lexicon['impossible to choose'])
+# @router.message(F.text == Lexicon['marriage_tost'])
+# async def process_marriage_command(message: Message):
+#     user_id = str(message.from_user.id)
+#     try:
+#         tost_id = random.choice(users[user_id]['marriage_tosts'])
+#         await message.answer(tosts['marriage_tosts'][tost_id])
+#     except IndexError:
+#         await message.answer(Lexicon['impossible to choose'])
 
 
 @router.message(Command(commands='default'))
@@ -122,7 +135,7 @@ async def process_default_command(message: Message):
     save_users()
 
 
-@router.callback_query(F.data == 'Больше не показывать')
+@router.callback_query(F.data == Lexicon['tost_inline'])
 async def process_del_command(callback: CallbackQuery):
     tost = callback.message.text
     user_id = str(callback.from_user.id)
