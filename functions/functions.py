@@ -1,9 +1,9 @@
 import json
-from Config.config import users, User, tosts
+from Config.config import users, default_user_values, tosts
 import logging
 import os
 from Lexicon.lexicon import Lexicon
-
+import copy
 
 # Инициализируем логгер
 logger = logging.getLogger(__name__)
@@ -28,8 +28,15 @@ def delete_tost(user_id: str, tost: str) -> None:
     save_users()
 
 
-def select_default_settings(user_id: str):
-    users[user_id] = User.default_values
+def select_default_settings(user_id: str, type: str) -> None:
+    type = type[3:]
+    logger.info(type)
+    if type == 'ВСЕ КАТЕГОРИИ':
+        users[user_id] = copy.deepcopy(default_user_values)
+    else:
+        type = get_tost_type(type)
+        users[user_id][type] = default_user_values[type].copy()
+    save_users()
 
 
 def _get_tost_ind(tost: str) -> tuple[str, int]:
@@ -40,7 +47,7 @@ def _get_tost_ind(tost: str) -> tuple[str, int]:
             continue
 
 
-def get_tost_type(type_text):
+def get_tost_type(type_text: str) -> str:
     for type in tosts:
         if Lexicon[type] == type_text:
             return type

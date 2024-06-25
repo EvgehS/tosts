@@ -23,7 +23,7 @@ logging.basicConfig(level=logging.DEBUG,
                     '{lineno} - {name} - {message}',
                     style='{')
 
-
+logger.info('Загружаем тосты')
 # Добавляем пути до файлов с тостами и пользователями
 current_dir = os.path.dirname(os.path.abspath(__file__))
 json_file_path = os.path.join(current_dir, '../data/tosts.json')
@@ -36,14 +36,12 @@ users = json.load(open(users_json_file_path))
 # Создаём класс с начальными настройками пользователя
 
 
-class User:
-    default_values: dict[str, list] = {}
+default_user_values: dict[str, list] = {}
 
 
 # Добавляем данные в класс
 for tost in tosts:
-    User.default_values[tost] = [index for index in range(len(tosts[tost]))]
-User.default_values['last_tost'] = [None, None]  # [type, ind]
+    default_user_values[tost] = [index for index in range(len(tosts[tost]))]
 
 
 # Добавляем токен бота из окружения

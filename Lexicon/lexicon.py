@@ -28,6 +28,11 @@ Lexicon = {
     'wisdom_tosts': 'Мудрый🧐',
     'friends_tosts': 'Для друзей🤝',
     'marriage_tosts': 'На свадьбу🤵👰',
-    'tost_inline': 'Больше не показывать ❌'
+    'tost_inline': 'Больше не показывать ❌',
+    'change_exceptions': 'Изменить исключения⚙️',
+    'exceptions': 'Выберите из списка категорию, '
+    'исключения которой хотите очистить',
+    'no_exceptions': 'Нет исключённых тостов',
+    'successful_clear': 'Исключения очищены'
 
 }

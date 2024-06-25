@@ -1,23 +1,26 @@
 from aiogram.filters import Command
 from aiogram.types import Message, CallbackQuery
 from aiogram import Router, F
+import copy
 from Lexicon.lexicon import Lexicon
-from Config.config import tosts, User, users
+from Config.config import tosts, default_user_values, users
 from functions.functions import (get_tost_type,
                                  save_users,
                                  select_default_settings,
                                  delete_tost)
 import random
 import logging
-from keyboards.keyboards import tost_kb, create_inline_kb
+from keyboards.keyboards import (tost_kb,
+                                 create_inline_kb,
+                                 create_inline_kb_exception,
+                                 get_exception_buttons)
 # Инициализируем логгер
 logger = logging.getLogger(__name__)
-logger.info('Загружаем тосты')
 
 # Инициализируем роутер
 router = Router()
 
-# Хенделеры для отправки тостов
+# Хендлеры для отправки /start, /help
 
 
 @router.message(Command(commands='start'))
@@ -25,13 +28,16 @@ async def process_start_command(message: Message):
     await message.answer(text=Lexicon['/start'], reply_markup=tost_kb)
     user_id = str(message.from_user.id)
     if user_id not in users:
-        users[user_id] = User.default_values
+        users[user_id] = copy.deepcopy(default_user_values)
         save_users()
 
 
 @router.message(Command(commands='help'))
 async def help_command(message: Message):
     await message.answer(Lexicon['/help'])
+
+
+# Хендлер для отправки тостов
 
 
 @router.message(F.text.in_([Lexicon[type] for type in tosts]))
@@ -47,92 +53,7 @@ async def send_tost(message: Message):
         await message.answer(Lexicon['impossible to choose'])
 
 
-# @router.message(F.text == Lexicon['birthday_tost'])
-# async def process_birthday_command(message: Message):
-#     user_id = str(message.from_user.id)
-#     try:
-#         tost_id = random.choice(users[user_id]['birthday_tosts'])
-#         await message.answer(
-#             tosts['birthday_tosts'][tost_id],
-#             reply_markup=create_inline_kb(Lexicon['tost_inline']))
-#     except IndexError:
-#         await message.answer(Lexicon['impossible to choose'])
-
-
-# @router.message(F.text == Lexicon['parents_tost'])
-# async def process_parents_command(message: Message):
-#     user_id = str(message.from_user.id)
-#     try:
-#         tost_id = random.choice(users[user_id]['parents_tosts'])
-#         await message.answer(
-#             tosts['parents_tosts'][tost_id],
-#             reply_markup=create_inline_kb(Lexicon['tost_inline']))
-#     except IndexError:
-#         await message.answer(Lexicon['impossible to choose'])
-
-
-# @router.message(F.text == Lexicon['lady_tost'])
-# async def process_lady_command(message: Message):
-#     user_id = str(message.from_user.id)
-#     try:
-#         tost_id = random.choice(users[user_id]['lady_tosts'])
-#         await message.answer(
-#             tosts['lady_tosts'][tost_id],
-#             reply_markup=create_inline_kb(Lexicon['tost_inline']))
-#     except IndexError:
-#         await message.answer(Lexicon['impossible to choose'])
-
-
-# @router.message(F.text == Lexicon['love_tost'])
-# async def process_love_command(message: Message):
-#     user_id = str(message.from_user.id)
-#     try:
-#         tost_id = random.choice(users[user_id]['love_tosts'])
-#         await message.answer(
-#             tosts['love_tosts'][tost_id],
-#             reply_markup=create_inline_kb(Lexicon['tost_inline']))
-#     except IndexError:
-#         await message.answer(Lexicon['impossible to choose'])
-
-
-# @router.message(F.text == Lexicon['wisdom_tost'])
-# async def process_wisdom_command(message: Message):
-#     user_id = str(message.from_user.id)
-#     try:
-#         tost_id = random.choice(users[user_id]['wisdom_tosts'])
-#         await message.answer(
-#             tosts['wisdom_tosts'][tost_id],
-#             reply_markup=create_inline_kb(Lexicon['tost_inline']))
-#     except IndexError:
-#         await message.answer(Lexicon['impossible to choose'])
-
-
-# @router.message(F.text == Lexicon['friends_tost'])
-# async def process_friends_command(message: Message):
-#     user_id = str(message.from_user.id)
-#     try:
-#         tost_id = random.choice(users[user_id]['friends_tosts'])
-#         await message.answer(
-#             tosts['friends_tosts'][tost_id])
-#     except IndexError:
-#         await message.answer(Lexicon['impossible to choose'])
-
-
-# @router.message(F.text == Lexicon['marriage_tost'])
-# async def process_marriage_command(message: Message):
-#     user_id = str(message.from_user.id)
-#     try:
-#         tost_id = random.choice(users[user_id]['marriage_tosts'])
-#         await message.answer(tosts['marriage_tosts'][tost_id])
-#     except IndexError:
-#         await message.answer(Lexicon['impossible to choose'])
-
-
-@router.message(Command(commands='default'))
-async def process_default_command(message: Message):
-    user_id = str(message.from_user.id)
-    select_default_settings(user_id)
-    save_users()
+# Хендлер для исключения тостов
 
 
 @router.callback_query(F.data == Lexicon['tost_inline'])
@@ -145,6 +66,34 @@ async def process_del_command(callback: CallbackQuery):
     except Exception as e:
         logger.error(f'Произошла ошибка {e}')
         await callback.answer(Lexicon['unsuccessful remove'])
+
+
+# Хендлеры для очистки исключений
+
+
+@router.message(F.text == Lexicon['change_exceptions'])
+async def send_exception_list(message: Message):
+    if get_exception_buttons(str(message.from_user.id)):
+        await message.answer(
+            Lexicon['exceptions'],
+            reply_markup=create_inline_kb_exception(
+                get_exception_buttons(str(message.from_user.id))))
+    else:
+        await message.answer(Lexicon['no_exceptions'])
+
+
+@router.callback_query(F.data.in_(['⭕️ ' + Lexicon[type] for type in tosts]
+                                  + ['⭕️ ВСЕ КАТЕГОРИИ']))
+async def clear_exceptions(callback: CallbackQuery):
+    select_default_settings(str(callback.from_user.id), callback.data)
+    await callback.message.edit_text(text=Lexicon['successful_clear'])
+
+
+@router.message(Command(commands='default'))
+async def process_default_command(message: Message):
+    user_id = str(message.from_user.id)
+    select_default_settings(user_id)
+    save_users()
 
 
 @router.message()
