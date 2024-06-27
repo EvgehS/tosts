@@ -40,14 +40,14 @@ async def help_command(message: Message):
 # Хендлер для отправки тостов
 
 
-@router.message(F.text.in_([Lexicon[type] for type in tosts]))
+@router.message(F.text.in_(Lexicon['buttons']))
 async def send_tost(message: Message):
     user_id = str(message.from_user.id)
     type = get_tost_type(message.text)
     try:
         tost_id = random.choice(users[user_id][type])
         await message.answer(
-            tosts[type][tost_id],
+            text=tosts[type][tost_id],
             reply_markup=create_inline_kb(Lexicon['tost_inline']))
     except IndexError:
         await message.answer(Lexicon['impossible to choose'])
@@ -88,12 +88,7 @@ async def clear_exceptions(callback: CallbackQuery):
     select_default_settings(str(callback.from_user.id), callback.data)
     await callback.message.edit_text(text=Lexicon['successful_clear'])
 
-
-@router.message(Command(commands='default'))
-async def process_default_command(message: Message):
-    user_id = str(message.from_user.id)
-    select_default_settings(user_id)
-    save_users()
+# Хендлер для остальных сообщений
 
 
 @router.message()
