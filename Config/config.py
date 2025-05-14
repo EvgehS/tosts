@@ -46,4 +46,5 @@ for tost in tosts:
 
 # Добавляем токен бота из окружения
 dotenv.load_dotenv()
-config = Config(tg_bot=TgBot(token=str(os.getenv('BOT_TOKEN'))))
+config = Config(tg_bot=TgBot(
+    token="6967340345:AAGtGFDksfmPKoDng7SOsU9FZC-F517Tlxs"))
