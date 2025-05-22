@@ -2,27 +2,23 @@
 
 Для корректной работы голосового ассистента требуется:
 
- - ✅ Установленный Boost (библиотека C++):
+    ✅ Установленный Boost (библиотека C++):
 
-В Arch Linux: 
-
-        ```bash
-        sudo pacman -S boost
-        ```
+```bash
+sudo pacman -S boost
+```
 
     ✅ Установленный RHVoice (библиотека C++):
 
-        В Arch Linux: 
-        ```bash
-        sudo pacman -S rhvoice rhvoice-language-russian rhvoice-voice-vsevolod
-        ```
+```bash
+sudo pacman -S rhvoice rhvoice-language-russian rhvoice-voice-vsevolod
+```
 
     ✅ Установленный ffplay (библиотека C++):
 
-        В Arch Linux: 
-        ```bash 
-        sudo pacman -S ffmpeg
-        ```
+```bash 
+sudo pacman -S ffmpeg
+```
 
     ✅ Установленная программа LM Studio — для локального запуска языковой модели:
 
